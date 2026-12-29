@@ -2,7 +2,7 @@
 
 The protocol is a draft, so expect breaking changes in 0.x releases.
 
-## 0.4.0 - not released yet
+## [0.4.0](https://github.com/osc508/java/releases/tag/v0.4.0) - 2026-12-29
 
 The first release of OSC 508 for Java and Kotlin. It needs Java 8 or later, has no dependencies, and isn't tied to a TUI framework. Its version starts at 0.4.0 to match the other libraries.
 
