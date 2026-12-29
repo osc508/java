@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      # Builds with the last one, and runs the tests on each.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            21
+      # Builds what Maven Central would publish too.
+      - run: mvn -B install
+      - run: mvn -B surefire:test "-Dtest.java=$JAVA_8/bin/java"
+        shell: bash
+        env:
+          JAVA_8: ${{ env.JAVA_HOME_8_X64 }}
+      - run: mvn -B -f examples compile
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: mvn -B spotless:check
+  # The copy of the spec's shared examples has to be the current one.
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: curl -fsSL --retry 5 https://raw.githubusercontent.com/osc508/spec/main/tests/replies.json | diff - src/test/resources/replies.json
+      - run: curl -fsSL --retry 5 https://raw.githubusercontent.com/osc508/spec/main/tests/trees.json | diff - src/test/resources/trees.json

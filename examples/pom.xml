@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.osc508</groupId>
+  <artifactId>osc508-examples</artifactId>
+  <version>0.4.0</version>
+  <description>Run "mvn install" in the directory above first.</description>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>8</maven.compiler.release>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.github.osc508</groupId>
+      <artifactId>osc508</artifactId>
+      <version>0.4.0</version>
+    </dependency>
+    <!-- Only for LanternaMenu. -->
+    <dependency>
+      <groupId>com.googlecode.lanterna</groupId>
+      <artifactId>lanterna</artifactId>
+      <version>3.1.5</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.16.0</version>
+        <configuration>
+          <showWarnings>true</showWarnings>
+          <compilerArgs>
+            <arg>-Xlint:all,-options</arg>
+            <arg>-Werror</arg>
+          </compilerArgs>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.8.0</version>
+        <executions>
+          <execution>
+            <id>menu</id>
+            <configuration>
+              <executable>java</executable>
+              <!-- Gives the program the terminal itself. -->
+              <inheritIo>true</inheritIo>
+              <arguments>
+                <argument>-classpath</argument>
+                <classpath/>
+                <argument>Menu</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>lanterna-menu</id>
+            <configuration>
+              <executable>java</executable>
+              <!-- Gives the program the terminal itself. -->
+              <inheritIo>true</inheritIo>
+              <arguments>
+                <argument>-classpath</argument>
+                <classpath/>
+                <argument>LanternaMenu</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
