@@ -86,6 +86,7 @@ final class Wired {
         pressed = element.pressed();
         state("busy", element.busy());
         state("disabled", element.disabled());
+        state("hidden", element.hidden());
         state("required", element.required());
         state("invalid", element.invalid());
         state("secret", element.secret());

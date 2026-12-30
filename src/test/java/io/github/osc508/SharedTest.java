@@ -208,6 +208,9 @@ class SharedTest {
             case "disabled":
                 element.disabled(json.getAsBoolean());
                 break;
+            case "hidden":
+                element.hidden(json.getAsBoolean());
+                break;
             case "required":
                 element.required(json.getAsBoolean());
                 break;

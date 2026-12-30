@@ -34,6 +34,7 @@ public final class Element {
     private @Nullable Boolean pressed;
     private boolean busy;
     private boolean disabled;
+    private boolean hidden;
     private boolean required;
     private boolean invalid;
     private boolean secret;
@@ -417,6 +418,27 @@ public final class Element {
      */
     public boolean disabled() {
         return disabled;
+    }
+
+    /**
+     * Says whether the element is hidden. It isn't exposed to what reads the tree then, and neither
+     * is anything inside it. Leaving the element out does the same, and sends less.
+     *
+     * @param hidden whether it's hidden
+     * @return this element
+     */
+    public Element hidden(boolean hidden) {
+        this.hidden = hidden;
+        return this;
+    }
+
+    /**
+     * Reads what {@link #hidden(boolean)} set.
+     *
+     * @return whether it's hidden
+     */
+    public boolean hidden() {
+        return hidden;
     }
 
     /**
