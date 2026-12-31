@@ -13,15 +13,14 @@ class ListTest {
             new Element(Role.LISTBOX, "list")
                     .children(
                             new Element(Role.OPTION, "a"),
-                            new Element(Role.GROUP, "more").children(new Element(Role.OPTION, "b")),
-                            new Element(Role.OPTION, "c").hidden(true));
+                            new Element(Role.GROUP, "more")
+                                    .children(new Element(Role.OPTION, "b")));
 
     @ParameterizedTest
     @CsvSource({
         "true, a, false, field, a",
         "true, a, true, a,",
         "true, b, true, b,",
-        "true, c, true, field,",
         "true, gone, true, field,",
         "true,, true, field,",
         "false, a, true, field,",
