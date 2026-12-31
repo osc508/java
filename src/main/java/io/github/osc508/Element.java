@@ -982,4 +982,38 @@ public final class Element {
     public List<Element> children() {
         return children;
     }
+
+    /**
+     * Connects this text field to the list that it filters (§7.10). It sets what the field controls
+     * and its active descendant, and whether it's expanded if it's a combobox. An item that isn't
+     * in the list doesn't count. The field and the list need keys.
+     *
+     * @param list the list, or null while it isn't showing
+     * @param current the key of the item that Enter would choose, or null
+     * @param atItem whether the user went to that item, such as with the arrow keys. It has to be
+     *     false again as soon as a key edits the text or moves the caret, because screen readers
+     *     only echo typing while the field has the focus.
+     * @return the key to use as the tree's focus
+     */
+    public @Nullable String connectList(
+            @Nullable Element list, @Nullable String current, boolean atItem) {
+        if (role == Role.COMBOBOX) {
+            expanded = list != null;
+        }
+        String listKey = list == null ? null : list.key;
+        controls = listKey == null ? Collections.emptyList() : Collections.singletonList(listKey);
+        boolean isShown = list != null && current != null && list.shows(current);
+        activeDescendant = isShown && !atItem ? current : null;
+        return isShown && atItem ? current : key;
+    }
+
+    /** Says whether something inside has the key, and isn't hidden. */
+    private boolean shows(String key) {
+        return !hidden
+                && children.stream()
+                        .anyMatch(
+                                child ->
+                                        !child.hidden
+                                                && (key.equals(child.key) || child.shows(key)));
+    }
 }
