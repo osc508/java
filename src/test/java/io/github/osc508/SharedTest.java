@@ -202,6 +202,9 @@ class SharedTest {
             case "pressed":
                 element.pressed(json.getAsBoolean());
                 break;
+            case "has_popup":
+                element.hasPopup(read(Popup.class, json));
+                break;
             case "busy":
                 element.busy(json.getAsBoolean());
                 break;

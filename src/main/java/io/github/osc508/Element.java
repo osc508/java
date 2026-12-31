@@ -32,6 +32,7 @@ public final class Element {
     private @Nullable Checked checked;
     private @Nullable Boolean expanded;
     private @Nullable Boolean pressed;
+    private @Nullable Popup hasPopup;
     private boolean busy;
     private boolean disabled;
     private boolean hidden;
@@ -381,6 +382,28 @@ public final class Element {
     }
 
     /**
+     * Says what the element opens, such as a menu for a button that opens one. Left out for one
+     * that doesn't open anything of the kind. {@link #expanded(Boolean)} says whether that's open
+     * now.
+     *
+     * @param hasPopup what it opens
+     * @return this element
+     */
+    public Element hasPopup(@Nullable Popup hasPopup) {
+        this.hasPopup = hasPopup;
+        return this;
+    }
+
+    /**
+     * Reads what {@link #hasPopup(Popup)} set.
+     *
+     * @return what it opens, or null if it's left out
+     */
+    public @Nullable Popup hasPopup() {
+        return hasPopup;
+    }
+
+    /**
      * Says whether the element is still changing.
      *
      * @param busy whether it's still changing
@@ -401,7 +424,14 @@ public final class Element {
     }
 
     /**
-     * Says whether the element can't be used right now.
+     * Says whether the element can't be used right now. Only for a {@code button}, {@code link},
+     * {@code checkbox}, {@code switch}, {@code radio}, {@code radiogroup}, {@code textbox}, {@code
+     * searchbox}, {@code combobox}, {@code listbox}, {@code option}, {@code slider}, {@code
+     * spinbutton}, {@code scrollbar}, {@code menu}, {@code menubar}, {@code menuitem}, {@code
+     * menuitemcheckbox}, {@code menuitemradio}, {@code tablist}, {@code tab}, {@code tree}, {@code
+     * treeitem}, {@code grid}, {@code row}, {@code gridcell}, {@code columnheader}, {@code
+     * rowheader}, {@code group}, {@code toolbar}, or a {@code separator} that can have the focus
+     * (§7.3).
      *
      * @param disabled whether it can't be used
      * @return this element
@@ -442,7 +472,11 @@ public final class Element {
     }
 
     /**
-     * Says whether the element has to be filled in.
+     * Says whether the element has to be filled in. Only for a {@code checkbox}, {@code switch},
+     * {@code radiogroup}, {@code textbox}, {@code searchbox}, {@code combobox}, {@code listbox},
+     * {@code tree}, {@code spinbutton}, {@code gridcell}, {@code columnheader} or {@code rowheader}
+     * (§7.3). A choice between radio buttons is required as a whole, so set it on the {@code
+     * radiogroup} and not on each {@code radio}.
      *
      * @param required whether it has to be filled in
      * @return this element

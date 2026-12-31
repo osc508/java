@@ -10,7 +10,11 @@ public enum Checked {
     /** It's checked. */
     TRUE,
 
-    /** Some of what it stands for is checked. */
+    /**
+     * Some of what it stands for is checked. This is only for a {@code checkbox} or {@code
+     * menuitemcheckbox} that stands for several others, when only some of them are checked (§7.3).
+     * Terminals take it for false on a {@code radio}, {@code menuitemradio} or {@code switch}.
+     */
     MIXED;
 
     final String wire = name().toLowerCase(Locale.ROOT);

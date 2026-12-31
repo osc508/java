@@ -29,6 +29,7 @@ final class Wired {
     final @Nullable Checked checked;
     final @Nullable Boolean expanded;
     final @Nullable Boolean pressed;
+    final @Nullable String hasPopup;
 
     /** The names of the states that are on, in the protocol's order. */
     final List<String> states = new ArrayList<>();
@@ -84,6 +85,8 @@ final class Wired {
         checked = element.checked();
         expanded = element.expanded();
         pressed = element.pressed();
+        Popup popup = element.hasPopup();
+        hasPopup = popup == null ? null : popup.wire;
         state("busy", element.busy());
         state("disabled", element.disabled());
         state("hidden", element.hidden());
@@ -140,7 +143,8 @@ final class Wired {
                                 ? null
                                 : checked == Checked.MIXED ? "\"mixed\"" : checked.wire)
                 .add("expanded", expanded)
-                .add("pressed", pressed);
+                .add("pressed", pressed)
+                .add("has_popup", hasPopup);
         for (String state : states) json.flag(state, true);
         json.add("num", num)
                 .add("min", min)

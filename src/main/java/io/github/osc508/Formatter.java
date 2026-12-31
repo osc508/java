@@ -28,6 +28,7 @@ final class Formatter {
         if (wired.checked != null) parts.add("checked=" + wired.checked.wire);
         if (wired.pressed != null) parts.add("pressed=" + wired.pressed);
         if (wired.expanded != null) parts.add(wired.expanded ? "expanded" : "collapsed");
+        if (wired.hasPopup != null) parts.add("has_popup=" + wired.hasPopup);
         for (String state : wired.states) {
             if (!state.equals("multiline")) parts.add(state);
         }
