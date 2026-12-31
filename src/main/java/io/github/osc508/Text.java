@@ -59,7 +59,7 @@ final class Text {
         return bytes;
     }
 
-    private static int bytes(int character) {
+    static int bytes(int character) {
         return character < 0x80 ? 1 : character < 0x800 ? 2 : character < 0x10000 ? 3 : 4;
     }
 

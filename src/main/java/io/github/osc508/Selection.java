@@ -38,6 +38,17 @@ public final class Selection {
     }
 
     /**
+     * Converts the index of a caret, with nothing selected, into a Java string.
+     *
+     * @param value the element's text
+     * @param index the index of the caret
+     * @return the caret in code points
+     */
+    public static Selection caret(String value, int index) {
+        return fromIndexes(value, index, index);
+    }
+
+    /**
      * Converts where the selection started to an index into a Java string.
      *
      * @param value the element's text
