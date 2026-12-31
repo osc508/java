@@ -20,14 +20,14 @@ With Maven:
 <dependency>
   <groupId>io.github.osc508</groupId>
   <artifactId>osc508</artifactId>
-  <version>0.4.0</version>
+  <version>0.4.1</version>
 </dependency>
 ```
 
 With Gradle:
 
 ```kotlin
-implementation("io.github.osc508:osc508:0.4.0")
+implementation("io.github.osc508:osc508:0.4.1")
 ```
 
 The protocol is a draft, so expect breaking changes in 0.x releases.
