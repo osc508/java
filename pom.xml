@@ -6,7 +6,7 @@
 
   <groupId>io.github.osc508</groupId>
   <artifactId>osc508</artifactId>
-  <version>0.5.0</version>
+  <version>0.5.1</version>
 
   <name>OSC 508 for Java</name>
   <description>OSC 508 for Java and Kotlin. Make terminal programs accessible.</description>

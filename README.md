@@ -11,8 +11,8 @@ and other JVM languages. After each frame, give it an accessibility tree that
 describes what's on screen. It sends the terminal only what changed, sends the
 whole tree again when the terminal asks, and passes user actions, such as
 clicks, back to the program. It needs Java 8 or later, has no dependencies, and
-isn't tied to a TUI framework. It follows [draft 0.3.26 of the
-spec](https://osc508.github.io/specification/0.3.26/).
+isn't tied to a TUI framework. It follows [draft 0.3.28 of the
+spec](https://osc508.github.io/specification/0.3.28/).
 
 With Maven:
 
@@ -20,14 +20,14 @@ With Maven:
 <dependency>
   <groupId>io.github.osc508</groupId>
   <artifactId>osc508</artifactId>
-  <version>0.5.0</version>
+  <version>0.5.1</version>
 </dependency>
 ```
 
 With Gradle:
 
 ```kotlin
-implementation("io.github.osc508:osc508:0.5.0")
+implementation("io.github.osc508:osc508:0.5.1")
 ```
 
 The protocol is a draft, so expect breaking changes in 0.x releases.

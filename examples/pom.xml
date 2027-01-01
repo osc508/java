@@ -6,7 +6,7 @@
 
   <groupId>io.github.osc508</groupId>
   <artifactId>osc508-examples</artifactId>
-  <version>0.5.0</version>
+  <version>0.5.1</version>
   <description>Run "mvn install" in the directory above first.</description>
 
   <properties>
@@ -18,7 +18,7 @@
     <dependency>
       <groupId>io.github.osc508</groupId>
       <artifactId>osc508</artifactId>
-      <version>0.5.0</version>
+      <version>0.5.1</version>
     </dependency>
     <!-- Only for LanternaMenu. -->
     <dependency>
