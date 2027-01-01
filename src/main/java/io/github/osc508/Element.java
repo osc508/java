@@ -33,6 +33,7 @@ public final class Element {
     private @Nullable Boolean expanded;
     private @Nullable Boolean pressed;
     private @Nullable Popup hasPopup;
+    private @Nullable Orientation orientation;
     private boolean busy;
     private boolean disabled;
     private boolean required;
@@ -400,6 +401,30 @@ public final class Element {
      */
     public @Nullable Popup hasPopup() {
         return hasPopup;
+    }
+
+    /**
+     * Says which way the element runs, if that isn't the usual way for its role. It tells people
+     * which arrow keys to press. A {@code slider}, {@code tablist}, {@code toolbar}, {@code
+     * menubar} and {@code separator} are usually horizontal. A {@code scrollbar}, {@code listbox},
+     * {@code menu} and {@code tree} are usually vertical, and a {@code radiogroup} has no usual
+     * way. Other roles can't have it (§7.3).
+     *
+     * @param orientation which way it runs
+     * @return this element
+     */
+    public Element orientation(@Nullable Orientation orientation) {
+        this.orientation = orientation;
+        return this;
+    }
+
+    /**
+     * Reads what {@link #orientation(Orientation)} set.
+     *
+     * @return which way it runs, or null if it's left out
+     */
+    public @Nullable Orientation orientation() {
+        return orientation;
     }
 
     /**

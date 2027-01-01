@@ -205,6 +205,9 @@ class SharedTest {
             case "has_popup":
                 element.hasPopup(read(Popup.class, json));
                 break;
+            case "orientation":
+                element.orientation(read(Orientation.class, json));
+                break;
             case "busy":
                 element.busy(json.getAsBoolean());
                 break;
